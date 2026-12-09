@@ -44,7 +44,7 @@ export const REGISTRY_ABI = parseAbi([
 ]);
 
 export const HOOK_ABI = parseAbi([
-  "function dailyOutflowCap() view returns (uint256)",
+  "function canonicalTokensLength() view returns (uint256)",
 ]);
 
 export const COUNCIL_ABI = parseAbi([

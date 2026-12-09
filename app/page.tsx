@@ -130,7 +130,7 @@ export default function AgenticMarketsWarRoom() {
         pub.readContract({
           address: AEGIS_V53_CONTRACTS.executionHook,
           abi: HOOK_ABI,
-          functionName: "dailyOutflowCap",
+          functionName: "canonicalTokensLength",
         }),
         pub.readContract({
           address: AEGIS_V53_CONTRACTS.underwritingVault,
@@ -140,7 +140,7 @@ export default function AgenticMarketsWarRoom() {
       ]);
       setCouncilPaused(Boolean(paused));
       setOnboardingFee(formatEther(feeWei));
-      setDailyCap(`${formatUnits(capRaw, 6)} USDC`);
+      setDailyCap(`${capRaw.toString()} Whitelisted Token(s)`);
       setVaultTvl(`${formatUnits(tvlRaw, 6)} USDC`);
     } catch (e) {
       pushLog({
