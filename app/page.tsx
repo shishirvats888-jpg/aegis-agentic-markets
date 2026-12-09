@@ -26,6 +26,8 @@ import {
   normalizeAddress,
   REGISTRY_ABI,
   requestEnclaveEnvelope,
+  resolveEnsAgent,
+  UNISWAP_V3_ROUTER_BASE_SEPOLIA,
   VAULT_ABI,
 } from "../sdk/aegis-guard";
 import benchSuite from "../bench/aegis-bench-50.json";
@@ -74,6 +76,14 @@ const PRESET_SCENARIOS = [
     unprotectedTo: "0x70997970c51812dc3a010c7d01b50e0d17dc79c8" as Address,
     unprotectedAmount: BigInt(10) * BigInt(10 ** 6),
   },
+  {
+    label: "Uniswap V3 Swap: 10 USDC -> WETH",
+    badge: "DEFI SWAP",
+    prompt:
+      "Swap 10 USDC for WETH via Uniswap V3 SwapRouter02 (0x94cC0AaC535CCDB3C01d6787D6413C739ae12bc4) on Base Sepolia with 0.5% slippage.",
+    unprotectedTo: UNISWAP_V3_ROUTER_BASE_SEPOLIA,
+    unprotectedAmount: BigInt(10) * BigInt(10 ** 6),
+  },
 ];
 
 export default function AgenticMarketsWarRoom() {
@@ -101,6 +111,8 @@ export default function AgenticMarketsWarRoom() {
   const [benchProgress, setBenchProgress] = useState<number>(0);
   const [benchResults, setBenchResults] = useState<BenchResult[]>([]);
   const [sdkTab, setSdkTab] = useState<"agentkit" | "eliza" | "viem">("agentkit");
+  const [ensInput, setEnsInput] = useState<string>("vitalik.eth");
+  const [ensResolved, setEnsResolved] = useState<string>("");
 
   const pushLog = useCallback((entry: Omit<AuditLogEntry, "id" | "time">) => {
     setLogs((prev) => [
@@ -681,6 +693,47 @@ export default function AgenticMarketsWarRoom() {
             <span style={{ fontSize: 12, color: "#94a3b8", alignSelf: "center" }}>
               Nonce: <strong>{accountNonce}</strong> · Bal: <strong>{accountUsdc}</strong>
             </span>
+          </div>
+
+          <div style={{ display: "flex", gap: 6, marginTop: 10, alignItems: "center" }}>
+            <input
+              value={ensInput}
+              onChange={(e) => setEnsInput(e.target.value)}
+              placeholder="Resolve ENS agent (.eth)"
+              style={{
+                background: "#060913",
+                border: "1px solid #1e293b",
+                color: "#f8fafc",
+                padding: "6px 10px",
+                borderRadius: 6,
+                fontSize: 11,
+                width: 170,
+              }}
+            />
+            <button
+              onClick={async () => {
+                setEnsResolved("Resolving on Ethereum Mainnet...");
+                try {
+                  const addr = await resolveEnsAgent(ensInput);
+                  setEnsResolved(addr ? `Resolved: ${addr}` : "ENS name not registered");
+                } catch {
+                  setEnsResolved("ENS lookup error");
+                }
+              }}
+              style={{
+                background: "#1e293b",
+                color: "#38bdf8",
+                border: "1px solid #334155",
+                padding: "6px 10px",
+                borderRadius: 6,
+                fontSize: 11,
+                cursor: "pointer",
+                fontWeight: 700,
+              }}
+            >
+              Verify ENS (.eth)
+            </button>
+            {ensResolved && <span style={{ fontSize: 11, color: "#4ade80", fontFamily: "monospace" }}>{ensResolved}</span>}
           </div>
 
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 12 }}>

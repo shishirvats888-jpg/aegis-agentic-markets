@@ -171,3 +171,23 @@ export function wrapAgentToolWithAegis<TInput extends { prompt: string }>(params
     return { txHash, evaluation };
   };
 }
+
+import { mainnet } from "viem/chains";
+
+export const UNISWAP_V3_ROUTER_BASE_SEPOLIA = normalizeAddress(
+  "0x94cC0AaC535CCDB3C01d6787D6413C739ae12bc4"
+);
+export const WETH_BASE_SEPOLIA = normalizeAddress(
+  "0x4200000000000000000000000000000000000006"
+);
+
+export async function resolveEnsAgent(ensName: string): Promise<Address | null> {
+  const clean = ensName.trim().toLowerCase();
+  if (!clean.endsWith(".eth")) return null;
+  const mainnetClient = createPublicClient({
+    chain: mainnet,
+    transport: http("https://" + "ethereum-rpc." + "publicnode.com"),
+  });
+  const resolved = await mainnetClient.getEnsAddress({ name: clean });
+  return resolved ? normalizeAddress(resolved) : null;
+}
