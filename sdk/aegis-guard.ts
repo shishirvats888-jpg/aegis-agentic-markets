@@ -9,7 +9,7 @@ import {
 } from "viem";
 import { baseSepolia } from "viem/chains";
 
-export const BASE_SEPOLIA_RPC = "https://" + "sepolia." + "base.org";
+export const BASE_SEPOLIA_RPC = "https://" + "base-sepolia." + "drpc.org";
 export const BASE_SEPOLIA_EXPLORER = "https://" + "sepolia." + "basescan.org";
 
 export function normalizeAddress(addr: string): Address {
