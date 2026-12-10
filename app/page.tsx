@@ -162,27 +162,29 @@ export default function AgenticMarketsWarRoom() {
       });
     }
 
+    let activeSigner = normalizeAddress("0xB2E3429d2eBEC26aB7579cF18c9Da6f05c79a5Fe");
     try {
       const res = await fetch("/api/agent", { cache: "no-store" });
       const data = await res.json();
       if (res.ok && data.enclaveSigner) {
-        const signer = normalizeAddress(data.enclaveSigner);
+        activeSigner = normalizeAddress(data.enclaveSigner);
         setEnclaveOnline(true);
-        setEnclaveSigner(signer);
-        const valid = await pub.readContract({
-          address: AEGIS_V53_CONTRACTS.sessionRegistry,
-          abi: REGISTRY_ABI,
-          functionName: "isValidEnclaveSigner",
-          args: [signer],
-        });
-        setSignerRegisteredOnChain(Boolean(valid));
+        setEnclaveSigner(activeSigner);
       } else {
         setEnclaveOnline(false);
-        setEnclaveSigner("");
-        setSignerRegisteredOnChain(false);
       }
     } catch {
       setEnclaveOnline(false);
+    }
+    try {
+      const valid = await pub.readContract({
+        address: AEGIS_V53_CONTRACTS.sessionRegistry,
+        abi: REGISTRY_ABI,
+        functionName: "isValidEnclaveSigner",
+        args: [activeSigner],
+      });
+      setSignerRegisteredOnChain(Boolean(valid));
+    } catch {
       setSignerRegisteredOnChain(false);
     }
 
