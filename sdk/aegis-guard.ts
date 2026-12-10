@@ -119,12 +119,12 @@ export async function requestEnclaveEnvelope(params: {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       prompt: params.prompt,
-      smartAccount: normalizeAddress(params.smartAccount),
+      smartAccount: getAddress(params.smartAccount),
     }),
   });
   const data = (await res.json()) as EnclaveEvaluation;
   if (!res.ok || !data.approved) {
-    throw new Error(data.reason || "Blocked by AWS Nitro Enclave firewall");
+    throw new Error(data.reason || data.error || "Blocked by AWS Nitro Enclave firewall");
   }
   return data;
 }
