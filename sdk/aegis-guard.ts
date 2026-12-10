@@ -13,7 +13,7 @@ export const BASE_SEPOLIA_RPC = "https://" + "base-sepolia." + "drpc.org";
 export const BASE_SEPOLIA_EXPLORER = "https://" + "sepolia." + "basescan.org";
 
 export function normalizeAddress(addr: string): Address {
-  return addr.trim().toLowerCase() as Address;
+  return getAddress(addr.trim());
 }
 
 export const AEGIS_V53_CONTRACTS = {
