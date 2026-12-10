@@ -5,7 +5,6 @@
 - **Live Zero-Trust War Room:** [https://aegis-agentic-markets.vercel.app](https://aegis-agentic-markets.vercel.app)
 - **Network:** Base Sepolia (Chain ID: `84532`)
 - **Base Protocol Contracts Repository:** [https://github.com/shishirvats888-jpg/aegis-zk-v5](https://github.com/shishirvats888-jpg/aegis-zk-v5)
-- **Live SP1 v6 Groth16 Proof Verification Tx (BaseScan):** [0xba0881c08d6ffa8dd7c7fa5ccc8bdfbf9516f7ee4a993f0938a3e08e848dd435](https://sepolia.basescan.org/tx/0xba0881c08d6ffa8dd7c7fa5ccc8bdfbf9516f7ee4a993f0938a3e08e848dd435)
 - **Deployed SP1 Session Registry (Base Sepolia):** `0xAAD4300199C586f1eC686ae2C313aAF121a8d6Eb`
 - **Verified Nitro Enclave Signer (Hardware RAM):** `0xB2E3429d2eBEC26aB7579cF18c9Da6f05c79a5Fe`
 - **Verified Enclave SHA-384 `PCR0`:** `f909ad493cda693d0d336d6e111aac3c9c0cb21f75e99d50c0721d61dc4181aa121cb93b366bf8e6682139ea8076fce1`
