@@ -67,6 +67,7 @@ export const ERC20_ABI = parseAbi([
 export interface EnclaveEvaluation {
   approved: boolean;
   reason?: string;
+  error?: string;
   target?: Address;
   callData?: Hex;
   value?: string;
