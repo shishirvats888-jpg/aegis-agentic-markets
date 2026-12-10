@@ -1,34 +1,62 @@
-# AEGIS-Agentic-Markets
+# AEGIS Agentic Markets — Zero-Trust Execution War Room & SDK
 
-**Zero-Trust Execution War Room, TypeScript SDK (`@aegis-zk/agent-guard`), and 50-Prompt Adversarial Benchmark Suite for Autonomous AI Agents on Base Sepolia.**
+**Hardware-attested AWS Nitro Enclave TEE + Succinct SP1 v6 BN254 Groth16 zkVM + ERC-7579 Execution Hook protecting autonomous AI agents from indirect prompt injection and x402 calldata poisoning.**
 
-## Continuity & Architecture Disclosure
-This application, SDK, CLI, and adversarial benchmark suite were built during **ETHGlobal Agentic Markets** on top of our pre-existing open-source protocol **[AEGIS-ZK v5.3](https://https://github.comshishirvats888-jpg/aegis-zk-v5)** (also architected and deployed on Base Sepolia by **Shishir Vats**).
+- **Live Zero-Trust War Room:** [https://aegis-agentic-markets.vercel.app](https://aegis-agentic-markets.vercel.app)
+- **Network:** Base Sepolia (Chain ID: `84532`)
+- **Base Protocol Contracts Repository:** [https://github.com/shishirvats888-jpg/aegis-zk-v5](https://github.com/shishirvats888-jpg/aegis-zk-v5)
+- **Live SP1 v6 Groth16 Proof Verification Tx (BaseScan):** [0xba0881c08d6ffa8dd7c7fa5ccc8bdfbf9516f7ee4a993f0938a3e08e848dd435](https://sepolia.basescan.org/tx/0xba0881c08d6ffa8dd7c7fa5ccc8bdfbf9516f7ee4a993f0938a3e08e848dd435)
+- **Verified SP1 Session Registry:** `0xC7E0b9CdD08199D2515d8D70A392A554CC039193`
+- **Verified Nitro Enclave Signer (Hardware RAM):** `0xB2E3429d2eBEC26aB7579cF18c9Da6f05c79a5Fe`
+- **Verified Enclave SHA-384 `PCR0`:** `f909ad493cda693d0d336d6e111aac3c9c0cb21f75e99d50c0721d61dc4181aa121cb93b366bf8e6682139ea8076fce1`
+- **SP1 Guest ELF Verification Key (`nitroVerifierVKey`):** `0x00b871b055cf8cf9fe12fe69a552fded429973814e7d5ce743d9ef0e31a025c2`
 
-- **Zero Mocks · Zero Fallbacks · Zero Simulations:** Every contract read, smart account deployment (`createProtectedAccount`), enclave attestation check, and transaction execution (`executeGuarded`) runs live against Base Sepolia (`Chain ID: 84532`) and our AWS Nitro Enclave.
-- **Direct RPC Endpoint:** `https://sepolia.base.org`
-- **Block Explorer:** `https://sepolia.basescan.org`
+---
 
-## Verified AEGIS-ZK v5.3 Contracts (Base Sepolia — Chain ID 84532)
+## Architecture: 4-Layer Cryptographic Guardrail (Zero Mocks · Zero Simulations)
 
-| Layer / Component | Contract Address |
-| :--- | :--- |
-| **Layer 0 · AegisSecurityCouncil** | `0xb15c3eefee26a3f6127a0c33bc43d904951910d8` |
-| **Layer 1 · AegisOracleGuard** | `0xe2d51995d4236a00e90939f4eef23b0a85057fcd` |
-| **Layer 2 · AegisSessionRegistry (SP1)** | `0x2e752066cd5552b5fa0f28c0f03e46d77ea68773` |
-| **Layer 3 · AegisExecutionHook (ERC-7579)** | `0x691adf4b085f8fcf1c95e0b8cb3462b866e16934` |
-| **Layer 3 · AegisAccountFactory** | `0x6cc45cfc377c5966813e4936ec2debdf776906d3` |
-| **Layer 4 · AegisUnderwritingVault** | `0x2bd751037b635c54fdf0f613705beeaa22125887` |
-| **Base Sepolia USDC** | `0x036cbd53842c5426634e7929541ec2318f3dcf7e` |
+| Layer | Component | Live Base Sepolia / Hardware Address | Verification Guarantee |
+| :--- | :--- | :--- | :--- |
+| **Layer 0** | `AegisSecurityCouncil` | `0xb15c3eefee26a3f6127a0c33bc43d904951910d8` | 3-of-5 guardian emergency circuit breaker & timelock |
+| **Layer 2** | AWS Nitro Enclave TEE | Live `CID 16` (`0xB2E3429d2eBEC26aB7579cF18c9Da6f05c79a5Fe`) | Isolated RAM intent guardrail signing EIP-712 envelopes |
+| **Layer 2B** | `AegisSessionRegistry` (SP1 v6) | `0xC7E0b9CdD08199D2515d8D70A392A554CC039193` | On-chain BN254 Groth16 verification of AWS Nitro P-384/RSA COSE attestation (`tx: 0xba0881c0...`) |
+| **Layer 3** | `AegisExecutionHook` (ERC-7579) | `0xb91adf4b08...` | Pre/post execution calldata lock, ENS resolution, token whitelist, and outflow cap enforcement |
+| **Layer 4** | `AegisUnderwritingVault` | `0x2bd751037b...` | On-chain underwriting & solvency reserve |
+
+---
+
+## Hackathon Deliverables (`aegis-agentic-markets`) vs. Core Protocol (`aegis-zk-v5`)
+
+To keep auditability clear for ETHGlobal judges, this repository contains the **new ETHGlobal Agentic Markets developer tooling, benchmark suite, and interactive War Room** built on top of the pre-existing `aegis-zk-v5` core Solidity & Rust circuits:
+
+- **`app/` — Zero-Trust Execution War Room (Next.js / Vercel):**
+  - Live 5-layer cryptographic telemetry reading directly from Base Sepolia RPC and the attested AWS Nitro Enclave.
+  - Side-by-side **Unprotected Agent EOA** vs. **AEGIS-ZK ERC-7579 Protected Smart Account** execution comparison.
+  - Live ENS `.eth` agent resolution, **x402 poisoned calldata attack blocker**, **infinite ERC-20 `approve(MaxUint256)` drain blocker**, and **valid USDC & Uniswap V3 swap execution**.
+- **`sdk/` — `@aegis-zk/agent-guard` TypeScript SDK:**
+  - Drop-in middleware wrapping autonomous agent tool calls with Nitro Enclave intent attestation and ERC-7579 hook verification (`sessionRegistry` bound to `0xC7E0b9CdD08199D2515d8D70A392A554CC039193`).
+- **`bin/cli.js` — Developer CLI (`npx aegis-guard`):**
+  - Command-line inspector for verifying enclave attestation status, checking `isValidEnclaveSigner` on Base Sepolia, and auditing transaction calldata against `AegisExecutionHook` rules.
+- **`bench/` — `AEGIS-BENCH-50` Adversarial Evaluation Suite:**
+  - 50 adversarial financial agent prompts testing indirect x402 prompt injections, approval drains, unauthorized routers, and benign Uniswap V3 / USDC settlements.
+
+---
 
 ## Quickstart
-1. Install dependencies: `npm install`
-2. Set `ENCLAVE_URL` in `.env.local` (or Vercel Environment Variables) pointing to your active AWS Nitro Enclave endpoint.
-3. Run locally: `npm run dev`
-4. Generate a pre-wired agent integration snippet via CLI:
-   ```bash
-   node bin/cli.js init --account 0xYOUR_PROTECTED_SMART_ACCOUNT
-   ```
 
-## Author
-**Shishir Vats** — Ex-Accenture · Ex-Government of India Officer · Macroeconomy Analyst & Faculty
+```bash
+# Install dependencies
+npm install
+
+# Run the Zero-Trust War Room locally
+npm run dev
+
+# Run the CLI verifier against Base Sepolia
+node bin/cli.js status
+```
+
+---
+
+## About the Builder
+
+**Shishir Vats** — Ex-Accenture · Ex-Govt. of India Officer · Faculty & Macroeconomy Analyst. Open to collaborating, learning, and teaching each other to enhance our knowledge.
