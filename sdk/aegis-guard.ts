@@ -19,7 +19,7 @@ export function normalizeAddress(addr: string): Address {
 export const AEGIS_V53_CONTRACTS = {
   securityCouncil: normalizeAddress("0xB15c3eEFEE26a3f6127a0C33bC43D904951910D8"),
   oracleGuard: normalizeAddress("0xe2D51995d4236a00E90939F4eEF23b0a85057Fcd"),
-  sessionRegistry: normalizeAddress("0xC7E0b9CdD08199D2515d8D70A392A554CC039193"),
+  sessionRegistry: normalizeAddress("0xAAD4300199C586f1eC686ae2C313aAF121a8d6Eb"),
   executionHook: normalizeAddress("0x691Adf4B085f8fCF1c95E0b8cB3462B866e16934"),
   accountFactory: normalizeAddress("0x6Cc45cfc377c5966813E4936ec2Debdf776906d3"),
   underwritingVault: normalizeAddress("0x2BD751037b635C54fDF0F613705BEEaa22125887"),
