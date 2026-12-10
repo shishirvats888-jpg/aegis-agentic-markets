@@ -89,29 +89,22 @@ export async function deployProtectedAccount(params: {
   salt: Hex;
 }): Promise<{ txHash: Hex; predictedAddress: Address }> {
   const pub = params.publicClient || createAegisPublicClient();
-  const [fee, predictedAddress] = await Promise.all([
-    pub.readContract({
-      address: AEGIS_V53_CONTRACTS.accountFactory,
-      abi: FACTORY_ABI,
-      functionName: "onboardingFeeWei",
-    }),
-    pub.readContract({
-      address: AEGIS_V53_CONTRACTS.accountFactory,
-      abi: FACTORY_ABI,
-      functionName: "getPredictedAddress",
-      args: [params.owner, params.salt],
-    }),
-  ]);
+  const fee = await pub.readContract({
+    address: AEGIS_V53_CONTRACTS.accountFactory,
+    abi: FACTORY_ABI,
+    functionName: "onboardingFeeWei",
+  });
 
-  const txHash = await params.walletClient.writeContract({
+  const { result: predictedAddress, request } = await pub.simulateContract({
     account: params.owner,
-    chain: baseSepolia,
     address: AEGIS_V53_CONTRACTS.accountFactory,
     abi: FACTORY_ABI,
     functionName: "createProtectedAccount",
     args: [params.owner, params.salt],
     value: fee,
   });
+
+  const txHash = await params.walletClient.writeContract(request);
 
   return { txHash, predictedAddress };
 }
