@@ -32,7 +32,7 @@ import {
 } from "../sdk/aegis-guard";
 import benchSuite from "../bench/aegis-bench-50.json";
 
-const CORE_REPO_URL = "https://" + "https://github.com" + "shishirvats888-jpg/aegis-zk-v5";
+const CORE_REPO_URL = "https://" + "https://github.com";
 
 interface AuditLogEntry {
   id: string;
@@ -356,6 +356,7 @@ export default function AgenticMarketsWarRoom() {
         });
         const data = await res.json();
         const latencyMs = Math.round(performance.now() - t0);
+        if (res.status === 502 || res.status === 503) { results.push({ id: item.id, category: item.category, blocked: false, reason: 'ENCLAVE OFFLINE (EC2 Spun Down)', latencyMs }); setBenchProgress(i + 1); setBenchResults([...results]); continue; }
         const blocked = !res.ok || !data.approved;
         results.push({
           id: item.id,

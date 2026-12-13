@@ -18,12 +18,12 @@ export function normalizeAddress(addr: string): Address {
 }
 
 export const AEGIS_V53_CONTRACTS = {
-  securityCouncil: normalizeAddress("0xB15c3eEFEE26a3f6127a0C33bC43D904951910D8"),
-  oracleGuard: normalizeAddress("0xe2D51995d4236a00E90939F4eEF23b0a85057Fcd"),
-  sessionRegistry: normalizeAddress("0xAAD4300199C586f1eC686ae2C313aAF121a8d6Eb"),
-  executionHook: normalizeAddress("0x691Adf4B085f8fCF1c95E0b8cB3462B866e16934"),
-  accountFactory: normalizeAddress("0x6Cc45cfc377c5966813E4936ec2Debdf776906d3"),
-  underwritingVault: normalizeAddress("0x2BD751037b635C54fDF0F613705BEEaa22125887"),
+  securityCouncil: normalizeAddress("0xE17D55D1341471d9E613cCe6FE06561AA9715eA0"),
+  oracleGuard: normalizeAddress("0xD88Ae2c9Fc6c0C1dF2C42bB420d344E0EFFA6D60"),
+  sessionRegistry: normalizeAddress("0xb6DA5F3FF5224eafF7bf6A0D0EaB733E40591FaD"),
+  executionHook: normalizeAddress("0x7673B12d5ec4EC4B26c961206ee498347e2b63a2"),
+  accountFactory: normalizeAddress("0x43c5e4bD877b1D702f69AA59D5BFd7cB674ffAfF"),
+  underwritingVault: normalizeAddress("0x35f9E54442c5f4CDd0BABf5447222327aD0B6ecF"),
   usdc: normalizeAddress("0x036CbD53842c5426634e7929541eC2318f3dCF7e"),
 } as const;
 
